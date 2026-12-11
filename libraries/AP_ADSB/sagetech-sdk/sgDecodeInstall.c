@@ -60,7 +60,7 @@ bool sgDecodeInstall(uint8_t *buffer, sg_install_t *stl)
    memcpy(&sgStl, buffer, sizeof(stl_t));
 
    stl->icao           = toIcao(sgStl.icao);
-   strcpy(stl->reg,      sgStl.registration);
+   strncpy(stl->reg,     sgStl.registration, SG_REG_LEN);  // fixed-width field, not a C string
    memset(&stl->reg[SG_REG_LEN], 0, 1);  // Ensure registration is null-terminated
    stl->com0           = (sg_baud_t)(sgStl.com0);
    stl->com1           = (sg_baud_t)(sgStl.com1);
